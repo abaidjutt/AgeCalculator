@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Calculator</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="container">
+    <h2>Age Calculator</h2>
+    <label for="dob">Enter Your Date of Birth:</label>
+    <input type="date" id="dob" />
+    <button onclick="calculateAge()">Calculate Age</button>
+    <div id="output" class="result"></div>
+    <div id="error" class="error"></div>
+  </div>
+
+
+
+
+
+
+
+
+   <script>
+    function calculateAge() {
+      const dobInput = document.getElementById("dob").value;
+      const output = document.getElementById("output");
+      const error = document.getElementById("error");
+
+      if (!dobInput) {
+        error.textContent = "Please select a valid date of birth.";
+        output.textContent = "";
+        return;
+      }
+
+      const dob = new Date(dobInput);
+      const today = new Date();
+
+      if (dob > today) {
+        error.textContent = "Date of birth cannot be in the future.";
+        output.textContent = "";
+        return;
+      }
+
+      let years = today.getFullYear() - dob.getFullYear();
+      let months = today.getMonth() - dob.getMonth();
+      let days = today.getDate() - dob.getDate();
+
+      // Adjust if negative
+      if (days < 0) {
+        months--;
+        const prevMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+        days += prevMonth.getDate();
+      }
+      if (months < 0) {
+        years--;
+        months += 12;
+      }
+
+      error.textContent = "";
+      output.textContent = `You are ${years} years, ${months} months, and ${days} days old.`;
+    }
+  </script>
+</body>
+</html>
